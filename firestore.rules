@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(data) {
+      return isSignedIn() && data.ownerId == request.auth.uid;
+    }
+
+    match /notas/{notaId} {
+      // Leitura: apenas se estiver autenticado e o documento existente for do usuário
+      allow read: if isSignedIn() && isOwner(resource.data);
+
+      // Criação: autenticado e o novo documento já nasce com ownerId == seu UID
+      allow create: if isSignedIn() && isOwner(request.resource.data);
+
+      // Atualização e exclusão: apenas o dono do documento atual, sem trocar de ownerId
+      allow update: if isSignedIn()
+        && isOwner(resource.data)
+        && request.resource.data.ownerId == resource.data.ownerId;
+
+      allow delete: if isSignedIn() && isOwner(resource.data);
+    }
+
+    // Bloqueia qualquer outra coleção não prevista por padrão
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

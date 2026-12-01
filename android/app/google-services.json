@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:652182986734:android:ef74c9110cdc19102678ff",
+        "android_client_info": {
+          "package_name": "br.unilavras.estudoclima"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTA0OL9V4OhDy2tW5iRnySGmOd-5PIN_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:652182986734:android:c819cdca93ed04ce2678ff",
         "android_client_info": {
           "package_name": "com.example.estudo_clima"
