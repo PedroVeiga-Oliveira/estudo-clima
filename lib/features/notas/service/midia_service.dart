@@ -59,8 +59,7 @@ class MidiaService {
       if (await file.exists()) {
         await file.delete();
       }
-    } catch (_) {
-    }
+    } catch (_) {}
   }
 
   Future<bool> abrirConfiguracoesApp() async {
@@ -75,7 +74,5 @@ class MidiaService {
     return 'Retorno das Configurações: toque em "Escolher foto" para tentar novamente ou salve sem foto.';
   }
 
-  void registrarCicloDeVida(AppLifecycleState state) {
-
-  }
+  void registrarCicloDeVida(AppLifecycleState state) {}
 }
