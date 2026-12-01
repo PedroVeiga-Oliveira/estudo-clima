@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "652182986734",
+    "project_id": "estudo-clima-m2",
+    "storage_bucket": "estudo-clima-m2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:652182986734:android:c819cdca93ed04ce2678ff",
+        "android_client_info": {
+          "package_name": "com.example.estudo_clima"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTA0OL9V4OhDy2tW5iRnySGmOd-5PIN_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
