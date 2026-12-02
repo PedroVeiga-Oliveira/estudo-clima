@@ -22,10 +22,9 @@ class NotasRepository {
   final SharedPreferences _prefs;
 
   NotasRepository({
-    required FirebaseFirestore firestore,
-    required SharedPreferences prefs,
-  }) : _firestore = firestore,
-       _prefs = prefs;
+    required this._firestore,
+    required this._prefs,
+  });
 
   String _chaveCache(String uid) => 'cache_notas_$uid';
   String _chaveAtualizadoEm(String uid) => 'cache_notas_em_$uid';

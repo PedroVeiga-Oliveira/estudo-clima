@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../model/nota_model.dart';
@@ -26,6 +27,28 @@ class NotasViewModel extends ChangeNotifier {
   String? mensagemErro;
   int _requisicaoAtual = 0;
 
+  String _traduzirErro(Object e) {
+    if (e is FirebaseException) {
+      switch (e.code) {
+        case 'permission-denied':
+          return 'Acesso negado pelas regras de segurança do Firestore.';
+        case 'unavailable':
+          return 'Serviço indisponível. Verifique sua conexão com a internet.';
+        case 'unauthenticated':
+          return 'Sessão expirada. Faça login novamente.';
+        default:
+          return 'Erro no banco de dados (${e.code}).';
+      }
+    }
+    final texto = e.toString().replaceFirst('Exception: ', '');
+    if (texto.contains('SocketException') ||
+        texto.contains('Failed host lookup') ||
+        texto.contains('network')) {
+      return 'Sem conexão com a internet. Verifique sua rede e tente novamente.';
+    }
+    return texto;
+  }
+
   Future<void> carregarTudo(String uid) async {
     final tokenRequisicao = ++_requisicaoAtual;
     estado = EstadoTela.loading;
@@ -50,7 +73,7 @@ class NotasViewModel extends ChangeNotifier {
       estado = notas.isEmpty ? EstadoTela.vazio : EstadoTela.sucesso;
     } catch (e) {
       if (tokenRequisicao != _requisicaoAtual) return;
-      mensagemErro = e.toString().replaceFirst('Exception: ', '');
+      mensagemErro = _traduzirErro(e);
       estado = EstadoTela.erro;
     }
     notifyListeners();

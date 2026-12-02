@@ -22,6 +22,33 @@ class _AuthViewState extends State<AuthView> {
     super.dispose();
   }
 
+  String _traduzirErroAuth(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'invalid-email':
+        return 'O formato do e-mail é inválido.';
+      case 'user-disabled':
+        return 'Esta conta foi desativada.';
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+        return 'E-mail ou senha incorretos.';
+      case 'email-already-in-use':
+        return 'Este e-mail já está cadastrado.';
+      case 'weak-password':
+        return 'A senha deve ter pelo menos 6 caracteres.';
+      case 'operation-not-allowed':
+        return 'Login com e-mail e senha não está ativado no Firebase.';
+      case 'network-request-failed':
+        return 'Sem conexão com a internet. Verifique sua rede e tente novamente.';
+      case 'too-many-requests':
+        return 'Muitas tentativas seguidas. Aguarde alguns instantes.';
+      case 'channel-error':
+        return 'Preencha o e-mail e a senha para continuar.';
+      default:
+        return 'Falha na autenticação (${e.code}).';
+    }
+  }
+
   Future<void> _submeter() async {
     setState(() {
       _carregando = true;
@@ -40,9 +67,9 @@ class _AuthViewState extends State<AuthView> {
         await auth.signInWithEmailAndPassword(email: email, password: senha);
       }
     } on FirebaseAuthException catch (e) {
-      setState(() => _erro = e.message ?? 'Falha na autenticação');
+      setState(() => _erro = _traduzirErroAuth(e));
     } catch (_) {
-      setState(() => _erro = 'Erro inesperado ao autenticar');
+      setState(() => _erro = 'Erro inesperado ao autenticar.');
     } finally {
       if (mounted) setState(() => _carregando = false);
     }
@@ -78,7 +105,10 @@ class _AuthViewState extends State<AuthView> {
                     child: Text(_modoCadastro ? 'Cadastrar' : 'Entrar'),
                   ),
             TextButton(
-              onPressed: () => setState(() => _modoCadastro = !_modoCadastro),
+              onPressed: () => setState(() {
+                _modoCadastro = !_modoCadastro;
+                _erro = null;
+              }),
               child: Text(
                 _modoCadastro
                     ? 'Já tenho conta? Entrar'

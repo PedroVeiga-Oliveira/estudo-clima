@@ -1,4 +1,4 @@
-package com.example.estudo_clima
+package br.unilavras.estudoclima
 
 import io.flutter.embedding.android.FlutterActivity
 
